@@ -70,8 +70,6 @@ The collaborative-filtering module is designed to:
 4. Select up to three similar users and rank previously unrated dishes by mean rating.
 5. Retain candidate dishes with ratings of at least 4 out of 5 and pass them to the LLM as recommendation context.
 
-The implementation is a prototype; candidate selection and sparse-rating handling require further validation.
-
 ## API Interfaces
 
 ### WebSocket endpoints
@@ -92,8 +90,6 @@ The server exchanges text messages and binary image payloads over WebSockets. Se
 | GET | `/user` | Development user query |
 | GET | `/user/diet/{user_id}` | Retrieve dietary-profile text |
 | POST | `/user` | Development test-user insertion |
-
-Development endpoints are not intended for public production exposure.
 
 ## Technology Stack
 
@@ -160,7 +156,7 @@ RDS_PASSWORD=your_database_password
 RDS_DATABASE=foodiebuddy
 ```
 
-Before running all features, update the ingredient lookup functions to consistently use `INGREDIENTS_API_KEY` and ensure the image generation functions read `STABILITY_API_KEY` from the environment. The current prototype contains inconsistent credential handling and requires these fixes. Do not commit credentials or `.env` files.
+Before running all features, update the ingredient lookup functions to consistently use `INGREDIENTS_API_KEY` and ensure the image generation functions read `STABILITY_API_KEY` from the environment. 
 
 ### 4. Run the server
 
@@ -183,14 +179,6 @@ flowchart TD
     E --> F[Self-hosted runner]
     F --> G[ARM64 Docker container on port 8000]
 ```
-
-This describes the configured pipeline, not a verified live deployment. Runtime secret injection and deployment error handling require additional work.
-
-## Project Status and Limitations
-
-This repository is an academic prototype. Production use would require authenticated WebSocket sessions, authorization checks, secure secret management, parameterized database queries, robust error handling, and systematic testing of retrieval and recommendation quality.
-
-Generated dietary guidance is informational and does not guarantee allergen safety. Users should confirm actual ingredients and cross-contact risks with restaurant staff.
 
 ## Developer
 
